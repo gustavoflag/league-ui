@@ -23,11 +23,13 @@ npm run hooks:install  # once per clone: run the tests before every commit
 
 ## Using it in an app
 
-Both apps install it from GitHub, pinned to a tag:
+Both apps install it from GitHub over HTTPS, pinned to a tag:
 
 ```json
-"league-ui": "github:gustavoflag/league-ui#v0.1.0"
+"league-ui": "git+https://github.com/gustavoflag/league-ui.git#v0.1.0"
 ```
+
+Use the full HTTPS URL rather than the `github:` shorthand. npm turns the shorthand into an SSH URL (`git@github.com:…`), which fails on any machine without a GitHub SSH key, Netlify included.
 
 Import the stylesheet once in each entry point, **before the app's own CSS**:
 

@@ -38,4 +38,4 @@ git tag "v$version"
 echo
 echo "Tagged v$version. Publish it with:"
 echo "  git push origin HEAD --tags"
-echo "Then bump the apps: \"league-ui\": \"github:gustavoflag/league-ui#v$version\""
+echo "Then bump the apps: \"league-ui\": \"git+https://github.com/gustavoflag/league-ui.git#v$version\""
