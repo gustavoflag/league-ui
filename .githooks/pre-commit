@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Enabled with `npm run hooks:install`. Not husky: a `prepare` script would run on every app's
+# `npm install` of this git dependency (and pull all dev dependencies on Netlify to do it).
+npm test

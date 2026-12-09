@@ -1,0 +1,10 @@
+# dist/ is NOT ignored: the apps install this repo as a git dependency pinned to a tag, and
+# Netlify cannot build it on install. It is rebuilt and committed only by `npm run release`.
+node_modules
+storybook-static
+*.log
+*.local
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

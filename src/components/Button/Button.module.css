@@ -1,0 +1,77 @@
+/*
+ * Specificity contract with the apps (see README, "CSS order"):
+ *  - Unlayered, single-class rules. Both apps' Tailwind resets (v3 preflight, unlayered; v4
+ *    preflight, in @layer base) select elements only, so one class beats them.
+ *  - The apps import league-ui/style.css BEFORE their own CSS, so a utility passed through
+ *    `className` (same specificity, later in the cascade) still wins: `<Button className="w-full">`.
+ *
+ * Colours read the apps' tokens with the grid-web values as fallbacks, so the control looks the
+ * same in an app that defines none.
+ */
+.button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 7px 20px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-family: TitilliumWeb-Bold, sans-serif;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.default {
+  border-color: var(--color-white, #ffffff);
+  color: var(--color-white, #ffffff);
+}
+
+.save {
+  border-width: 0;
+  background: var(--color-live-green, #00ff1a);
+  color: var(--color-dark-gray, rgb(47, 48, 49));
+}
+
+.danger {
+  border-color: var(--color-live-red, #db242d);
+  color: var(--color-live-red, #db242d);
+}
+
+.warning {
+  border-color: var(--color-live-yellow, #cad803);
+  color: var(--color-live-yellow, #cad803);
+}
+
+.info {
+  border-color: var(--color-live-blue, #45c9ff);
+  color: var(--color-live-blue, #45c9ff);
+}
+
+.success {
+  border-color: var(--color-live-green, #00ff1a);
+  color: var(--color-live-green, #00ff1a);
+}
+
+.muted {
+  border-color: var(--color-medium-gray, rgba(136, 153, 168, 1));
+  color: var(--color-medium-gray, rgba(136, 153, 168, 1));
+}
+
+.ghost {
+  border-width: 0;
+  color: var(--color-light-gray, rgb(216, 216, 216));
+}
+
+.solid {
+  border-width: 0;
+  background: var(--color-white, #ffffff);
+  color: var(--color-dark-gray, rgb(47, 48, 49));
+}
+
+/* After the variants, as Tailwind's `disabled:` variant was. */
+.button:disabled {
+  border-color: var(--color-medium-gray, rgba(136, 153, 168, 1));
+  color: var(--color-dark-gray, rgb(47, 48, 49));
+  cursor: default;
+}

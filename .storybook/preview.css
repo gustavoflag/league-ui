@@ -1,0 +1,27 @@
+/* The page both apps draw on: black background, light-grey text. */
+body {
+  margin: 0;
+  background: #000000;
+  color: rgb(216, 216, 216);
+  font-family: Formula1-Regular, Spartan, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+/*
+ * The apps declare these faces themselves (the library ships no fonts), so Storybook does too.
+ * These copies are for Storybook only.
+ */
+@font-face {
+  font-family: "TitilliumWeb-Regular";
+  src: url("./fonts/TitilliumWeb-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "TitilliumWeb-Bold";
+  src: url("./fonts/TitilliumWeb-Bold.ttf") format("truetype");
+  font-weight: bold;
+}
+
+@font-face {
+  font-family: "Formula1-Regular";
+  src: url("./fonts/Formula1-Regular_web.ttf") format("truetype");
+}

@@ -1,0 +1,98 @@
+/* See Button.module.css for the specificity contract and why the tokens carry fallbacks. */
+.label {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--color-light-gray, rgb(216, 216, 216));
+}
+
+.control {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 7px 13px;
+  border: 1px solid var(--color-medium-gray, rgba(136, 153, 168, 1));
+  border-radius: 3px;
+  background: var(--color-dark-gray, rgb(47, 48, 49));
+  color: var(--color-white, #ffffff);
+  font-family: TitilliumWeb-Regular, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.control > option {
+  background: var(--color-dark-gray, rgb(47, 48, 49));
+  color: var(--color-white, #ffffff);
+}
+
+/* Native pickers that otherwise open in light mode on a dark field. */
+.darkScheme {
+  color-scheme: dark;
+}
+
+.checkable {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Switch: a real checkbox, visually hidden, drives the track and knob drawn beside it. */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.switchDisabled {
+  cursor: not-allowed;
+}
+
+.switchInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.track {
+  width: 36px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-medium-gray, rgba(136, 153, 168, 1));
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.knob {
+  position: absolute;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-white, #ffffff);
+  pointer-events: none;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switchInput:checked ~ .track {
+  background: var(--color-live-green, #00ff1a);
+}
+
+.switchInput:checked ~ .knob {
+  transform: translateX(16px);
+}
+
+.switchInput:disabled ~ .track {
+  opacity: 0.5;
+}
+
+.switchInput:focus-visible ~ .track {
+  outline: 2px solid var(--color-live-blue, #45c9ff);
+  outline-offset: 2px;
+}
