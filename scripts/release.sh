@@ -28,7 +28,7 @@ npm test
 npm run lint
 npm run type-check
 
-npm version "$version" --no-git-tag-version >/dev/null
+npm version "$version" --no-git-tag-version --allow-same-version >/dev/null
 npm run build
 
 git add package.json package-lock.json dist
