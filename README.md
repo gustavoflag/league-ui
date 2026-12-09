@@ -23,13 +23,13 @@ npm run hooks:install  # once per clone: run the tests before every commit
 
 ## Using it in an app
 
-Both apps install it from GitHub over HTTPS, pinned to a tag:
+Both apps install the GitHub tarball of a release tag:
 
 ```json
-"league-ui": "git+https://github.com/gustavoflag/league-ui.git#v0.1.0"
+"league-ui": "https://github.com/gustavoflag/league-ui/archive/refs/tags/v0.1.0.tar.gz"
 ```
 
-Use the full HTTPS URL rather than the `github:` shorthand. npm turns the shorthand into an SSH URL (`git@github.com:…`), which fails on any machine without a GitHub SSH key, Netlify included.
+Use the tarball, not a git URL. npm records any GitHub git dependency (`github:…` or `git+https://…`) in the lockfile as `git+ssh://git@github.com/…`. That URL fails on any machine without a GitHub SSH key, Netlify included. The tarball is plain HTTPS in both `package-lock.json` and `yarn.lock`, and installing it needs no git at all.
 
 Import the stylesheet once in each entry point, **before the app's own CSS**:
 
@@ -57,16 +57,16 @@ The library has no i18n. Components take their text as props (`labels`, `cancelL
 
 ## Releasing
 
-`dist/` is committed, but only by the release script. Netlify installs this repo as a git dependency without building it, so every tag must contain the built files.
+`dist/` is committed, but only by the release script. The apps install the tag's tarball without building it, so every tag must contain the built files.
 
 ```bash
 npm run release -- 0.2.0     # tests, lint, type-check, build, commit dist/, tag v0.2.0
 git push origin HEAD --tags
 ```
 
-Then bump the tag in each app's `package.json` and run `npm install` there.
+Then change the tag in each app's `package.json` URL and run `npm install` there (`--legacy-peer-deps` in grid-web).
 
-There is no `prepare` script, and no husky, on purpose. npm runs a git dependency's `prepare` script whenever an app installs it, which would install all of this repo's dev dependencies on every Netlify build.
+There is no `prepare` script, and no husky, on purpose. If an app ever installs this repo from a git URL, npm would run `prepare` and install all of this repo's dev dependencies on every build.
 
 ## Trying unreleased changes in an app
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Usage: npm run release -- 0.2.0
 #
-# The apps install this repo as a git dependency pinned to a tag. Netlify does not build git
-# dependencies, so the built dist/ has to be in the tagged commit. This script checks the tree,
+# The apps install the GitHub tarball of a tag, unbuilt, so the built dist/ has to be in the
+# tagged commit. This script checks the tree,
 # builds, commits dist/ with the version bump and tags it. Pushing is left to you.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -38,4 +38,4 @@ git tag "v$version"
 echo
 echo "Tagged v$version. Publish it with:"
 echo "  git push origin HEAD --tags"
-echo "Then bump the apps: \"league-ui\": \"git+https://github.com/gustavoflag/league-ui.git#v$version\""
+echo "Then bump the apps: \"league-ui\": \"https://github.com/gustavoflag/league-ui/archive/refs/tags/v$version.tar.gz\""
